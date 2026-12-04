@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Web de David</title>
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="Web de David: projectes de digitalització, recerca, programació i videojocs.">
+  <title>Web de David | Projectes</title>
 
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -12,467 +14,614 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 
   <style>
-    body {
-      transition: background-color 0.3s, color 0.3s;
+    :root {
+      --page-bg: #f4f7fb;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --text-main: #172033;
+      --text-muted: #68748a;
+      --border-soft: rgba(31, 47, 77, 0.09);
+      --accent: #536dfe;
+      --accent-dark: #4057e8;
+      --accent-soft: rgba(83, 109, 254, 0.11);
+      --hero-glow: rgba(83, 109, 254, 0.16);
+      --shadow-soft: 0 18px 55px rgba(34, 48, 80, 0.08);
+      --shadow-hover: 0 22px 60px rgba(34, 48, 80, 0.14);
     }
 
-    .navbar {
-      backdrop-filter: blur(10px);
+    [data-bs-theme="dark"] {
+      --page-bg: #0c1220;
+      --surface: rgba(21, 30, 49, 0.88);
+      --surface-solid: #151e31;
+      --text-main: #edf2ff;
+      --text-muted: #a4afc4;
+      --border-soft: rgba(220, 230, 255, 0.10);
+      --accent: #91a2ff;
+      --accent-dark: #aab6ff;
+      --accent-soft: rgba(145, 162, 255, 0.13);
+      --hero-glow: rgba(104, 126, 255, 0.16);
+      --shadow-soft: 0 18px 55px rgba(0, 0, 0, 0.22);
+      --shadow-hover: 0 22px 60px rgba(0, 0, 0, 0.32);
     }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 8%, var(--hero-glow), transparent 28rem),
+        radial-gradient(circle at 92% 30%, rgba(32, 190, 170, 0.08), transparent 25rem),
+        var(--page-bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .3s ease, color .3s ease;
+    }
+
+    a { text-decoration: none; }
+
+    .site-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+      background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .navbar .container-fluid {
+      max-width: 1600px;
+      padding: .55rem clamp(1rem, 3vw, 2.5rem);
+    }
+
+    .navbar-brand {
+      color: var(--text-main);
+      font-size: 1.05rem;
+      letter-spacing: -.03em;
+      white-space: nowrap;
+    }
+
+    .navbar-brand:hover { color: var(--accent); }
 
     .navbar-brand img {
-      width: 45px;
-      height: 45px;
+      width: 43px;
+      height: 43px;
+      border: 2px solid var(--border-soft);
       border-radius: 50%;
       object-fit: cover;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .10);
     }
 
-    .dropdown-menu {
+    .navbar-nav { gap: .15rem; }
+
+    .navbar .nav-link {
+      display: flex;
+      align-items: center;
+      gap: .25rem;
+      padding: .7rem .75rem !important;
       border-radius: 10px;
-      padding: 8px;
+      color: var(--text-muted);
+      font-size: .88rem;
+      font-weight: 600;
+      transition: color .2s ease, background .2s ease;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link:focus,
+    .navbar .nav-link.show {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .navbar .nav-link i { font-size: .88rem; }
+
+    .dropdown-menu {
+      min-width: 245px;
+      max-height: min(72vh, 520px);
+      overflow-y: auto;
+      padding: .55rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 15px;
+      background: var(--surface-solid);
+      box-shadow: var(--shadow-soft);
+      animation: menuIn .16s ease-out;
     }
 
     .dropdown-item {
-      padding: 9px 12px;
-      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding: .68rem .75rem;
+      border-radius: 9px;
+      color: var(--text-main);
+      font-size: .88rem;
+      white-space: normal;
+      transition: background .18s ease, color .18s ease, transform .18s ease;
     }
 
-    .dropdown-item:hover {
-      background-color: var(--bs-primary-bg-subtle);
+    .dropdown-item i {
+      width: 1.2rem;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item:focus {
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateX(2px);
+    }
+
+    .dropdown-header {
+      padding: .55rem .75rem .4rem;
+      color: var(--text-muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .navbar-toggler {
+      padding: .48rem .65rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      box-shadow: none !important;
     }
 
     #themeToggle {
-      border: none;
-      background: transparent;
-      font-size: 20px;
-      padding: 8px 12px;
-      color: inherit;
-      cursor: pointer;
+      display: inline-grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      margin-left: .5rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      color: var(--text-main);
+      background: var(--surface);
+      font-size: 1rem;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+    }
+
+    #themeToggle:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
     }
 
     main {
-      padding-bottom: 50px;
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: clamp(3.2rem, 8vw, 6.5rem) 0 4rem;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(2.2rem, 6vw, 4.8rem) clamp(1.3rem, 5vw, 4.5rem);
+      border: 1px solid var(--border-soft);
+      border-radius: 30px;
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      content: "";
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: -150px;
+      left: -90px;
+      background: var(--hero-glow);
+    }
+
+    .hero::after {
+      right: -120px;
+      bottom: -180px;
+      background: rgba(35, 190, 170, .10);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: 1.2rem;
+      padding: .48rem .85rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0 auto 1.1rem;
+      color: var(--text-main);
+      font-size: clamp(2.15rem, 5.5vw, 4rem);
+      font-weight: 850;
+      letter-spacing: -.065em;
+      line-height: 1.08;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2vw, 1.16rem);
+      line-height: 1.8;
+    }
+
+    .hero a.school-link {
+      color: var(--accent);
+      font-weight: 750;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 4px;
+      transition: text-decoration-color .2s ease;
+    }
+
+    .hero a.school-link:hover { text-decoration-color: currentColor; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: clamp(3rem, 7vw, 4.5rem) 0 1.4rem;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--text-main);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+    }
+
+    .section-heading p {
+      margin: .45rem 0 0;
+      color: var(--text-muted);
+      font-size: .95rem;
     }
 
     .project-list {
-      max-width: 850px;
-      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      min-height: 190px;
+      gap: 1.1rem;
+      padding: 1.55rem;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: 0 8px 28px rgba(34, 48, 80, .045);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: color-mix(in srgb, var(--accent) 35%, var(--border-soft));
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-icon {
+      display: grid;
+      flex: 0 0 54px;
+      width: 54px;
+      height: 54px;
+      place-items: center;
+      border-radius: 16px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-size: 1.35rem;
+    }
+
+    .project-card:nth-child(2) .project-icon {
+      color: #159b91;
+      background: rgba(21, 155, 145, .12);
+    }
+
+    .project-number {
+      display: block;
+      margin: .1rem 0 .45rem;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .project-card h3 {
+      margin: 0 0 .45rem;
+      color: var(--text-main);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: .92rem;
+      line-height: 1.65;
+    }
+
+    .site-footer {
+      padding: 1.5rem 1rem 2rem;
+      color: var(--text-muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    @keyframes menuIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1199.98px) {
+      .navbar .container-fluid { padding-inline: 1rem; }
+      .navbar .nav-link { padding-inline: .55rem !important; font-size: .82rem; }
+    }
+
+    @media (max-width: 991.98px) {
+      .navbar-collapse {
+        padding: .8rem 0 .5rem;
+      }
+
+      .navbar-nav { gap: .1rem; }
+
+      .navbar .nav-link {
+        justify-content: space-between;
+        padding: .72rem .8rem !important;
+        font-size: .92rem;
+      }
+
+      #themeToggle {
+        margin: .65rem 0 0 .35rem;
+      }
+
+      .dropdown-menu {
+        margin: .25rem 0 .55rem;
+        box-shadow: none;
+        background: color-mix(in srgb, var(--surface-solid) 92%, var(--accent-soft));
+      }
+    }
+
+    @media (max-width: 650px) {
+      main { width: min(100% - 1.1rem, 1120px); padding-top: 1.4rem; }
+      .hero { border-radius: 22px; }
+      .project-list { grid-template-columns: 1fr; }
+      .project-card { min-height: auto; padding: 1.25rem; }
+      .section-heading { align-items: start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
 
 <body data-bs-theme="light">
-
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg shadow sticky-top bg-body">
-  <div class="container-fluid">
-
-    <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
-      <img src="logo.png" alt="Logo Web de David" class="me-2">
-      Web de David
-    </a>
-
-    <button class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarNav"
-      aria-controls="navbarNav"
-      aria-expanded="false"
-      aria-label="Obrir navegació">
-
-      <span class="navbar-toggler-icon"></span>
-    </button>
-
-    <div class="collapse navbar-collapse" id="navbarNav">
-
-      <ul class="navbar-nav me-auto">
-
-        <!-- RECERCA IA -->
-        <li class="nav-item dropdown">
-
-          <a class="nav-link dropdown-toggle"
-             href="#"
-             role="button"
-             data-bs-toggle="dropdown">
-
-            <i class="fa-solid fa-diagram-project me-1"></i>
-            Recerca IA vs. Google Acadèmic
-          </a>
-
-          <ul class="dropdown-menu">
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/cerca/">
-
-                <i class="fa-solid fa-seedling me-2"></i>
-                Recerca Carabassa
-              </a>
-            </li>
-
-          </ul>
-        </li>
-
-
-        <!-- PROJECTE 22 DIES -->
-        <li class="nav-item dropdown">
-
-          <a class="nav-link dropdown-toggle"
-             href="#"
-             role="button"
-             data-bs-toggle="dropdown">
-
-            <i class="fa-solid fa-folder-open me-1"></i>
-            Projecte 22 dies en 22 peus
-          </a>
-
-          <ul class="dropdown-menu">
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/introduccio/">
-
-                <i class="fa-solid fa-file-lines me-2"></i>
-                Introducció al projecte
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/vectors/">
-
-                <i class="fa-solid fa-compass me-2"></i>
-                Calculem el rumb
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/distancies/">
-
-                <i class="fa-solid fa-arrows-left-right-to-line me-2"></i>
-                Calculem distàncies
-              </a>
-            </li>
-
-          </ul>
-        </li>
-
-
-        <!-- CONTAMINACIÓ I SALUT -->
-        <li class="nav-item dropdown">
-
-          <a class="nav-link dropdown-toggle"
-             href="#"
-             role="button"
-             data-bs-toggle="dropdown">
-
-            <i class="fa-solid fa-smog me-1"></i>
-            Contaminació i salut
-          </a>
-
-          <ul class="dropdown-menu">
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/epi/">
-
-                <i class="fa-solid fa-head-side-mask me-2"></i>
-                Environmental Epidemiological Analysis
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/dlnm/">
-
-                <i class="fa-solid fa-chart-line me-2"></i>
-                Distributed Lag Non-linear Models
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/epidemiologia/">
-
-                <i class="fa-solid fa-industry me-2"></i>
-                Resultats de Gavà
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/contaminacio/">
-
-                <i class="fa-solid fa-lungs me-2"></i>
-                Contaminació i salut respiratòria a Gavà
-              </a>
-            </li>
-
-          </ul>
-        </li>
-
-
-        <!-- VIDEOJOCS -->
-        <li class="nav-item dropdown">
-
-          <a class="nav-link dropdown-toggle"
-             href="#"
-             role="button"
-             data-bs-toggle="dropdown">
-
-            <i class="fa-solid fa-gamepad me-1"></i>
-            Videojocs
-          </a>
-
-          <!-- TOTES LES VERSIONS DE PONG -->
-          <ul class="dropdown-menu">
-
-            <li>
-              <h6 class="dropdown-header">
-                <i class="fa-solid fa-table-tennis-paddle-ball me-1"></i>
-                Joc Pong
-              </h6>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/pong-v1">
-
-                <i class="fa-solid fa-play me-2"></i>
-                Versió 1
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/pong-v2">
-
-                <i class="fa-solid fa-play me-2"></i>
-                Versió 2
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/pong-v3">
-
-                <i class="fa-solid fa-play me-2"></i>
-                Versió 3
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/pong-v4">
-
-                <i class="fa-solid fa-play me-2"></i>
-                Versió 4
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/pong-v5">
-
-                <i class="fa-solid fa-play me-2"></i>
-                Versió 5
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/pong-v6">
-
-                <i class="fa-solid fa-play me-2"></i>
-                Versió 6
-              </a>
-            </li>
-
-          </ul>
-        </li>
-
-
-        <!-- PROGRAMACIÓ C -->
-        <li class="nav-item dropdown">
-
-          <a class="nav-link dropdown-toggle"
-             href="#"
-             role="button"
-             data-bs-toggle="dropdown">
-
-            <i class="fa-solid fa-code me-1"></i>
-            Programació C
-          </a>
-
-          <ul class="dropdown-menu">
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/printf/">
-
-                <i class="fa-solid fa-terminal me-2"></i>
-                Exercici amb Printf
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/scanf/">
-
-                <i class="fa-solid fa-keyboard me-2"></i>
-                Exercici amb Scanf
-              </a>
-            </li>
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/condicionals/">
-
-                <i class="fa-solid fa-code-branch me-2"></i>
-                Exercici amb condicionals
-              </a>
-            </li>
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/verificar/">
-
-                <i class="fa-solid fa-code-branch me-2"></i>
-                Exercici amb verificadors
-              </a>
-            </li>
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/error/">
-
-                <i class="fa-solid fa-code-branch me-2"></i>
-                Exercici amb errors
-              </a>
-            </li>
-
-          </ul>
-        </li>
-
-                <li class="nav-item dropdown">
-
-          <a class="nav-link dropdown-toggle"
-             href="#"
-             role="button"
-             data-bs-toggle="dropdown">
-
-            <i class="fa-solid fa-diagram-project me-1"></i>
-            Investigacio Cancer
-          </a>
-
-          <ul class="dropdown-menu">
-
-            <li>
-              <a class="dropdown-item"
-                 href="https://dbermejo2.github.io/cancer/">
-
-                <i class="fa-solid fa-seedling me-2"></i>
-                Taxols en el cancer
-              </a>
-            </li>
-
-          </ul>
-        </li>
-
-      </ul>
-
-
-      <!-- BOTÓ MODE FOSC -->
-      <button id="themeToggle"
-              type="button"
-              aria-label="Canviar el tema"
-              title="Canviar el tema">
-
-        <i class="fa-solid fa-moon"></i>
-
+  <!-- NAVEGACIÓ PRINCIPAL -->
+  <nav class="navbar navbar-expand-lg site-navbar">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
+        <img src="logo.png" alt="Logo Web de David" class="me-2">
+        Web de David
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+        aria-label="Obrir navegació">
+        <span class="navbar-toggler-icon"></span>
       </button>
 
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+
+          <!-- RECERCA IA -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-diagram-project"></i>
+              Recerca IA vs. Google Acadèmic
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/cerca/">
+                <i class="fa-solid fa-seedling me-2"></i>Recerca Carabassa
+              </a></li>
+            </ul>
+          </li>
+
+          <!-- PROJECTE 22 DIES -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-folder-open"></i>
+              Projecte 22 dies en 22 peus
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/introduccio/">
+                <i class="fa-solid fa-file-lines me-2"></i>Introducció al projecte
+              </a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/vectors/">
+                <i class="fa-solid fa-compass me-2"></i>Calculem el rumb
+              </a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/distancies/">
+                <i class="fa-solid fa-arrows-left-right-to-line me-2"></i>Calculem distàncies
+              </a></li>
+            </ul>
+          </li>
+
+          <!-- CONTAMINACIÓ I SALUT -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-smog"></i>
+              Contaminació i salut
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/epi/">
+                <i class="fa-solid fa-head-side-mask me-2"></i>Environmental Epidemiological Analysis
+              </a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/dlnm/">
+                <i class="fa-solid fa-chart-line me-2"></i>Distributed Lag Non-linear Models
+              </a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/epidemiologia/">
+                <i class="fa-solid fa-industry me-2"></i>Resultats de Gavà
+              </a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/contaminacio/">
+                <i class="fa-solid fa-lungs me-2"></i>Contaminació i salut respiratòria a Gavà
+              </a></li>
+            </ul>
+          </li>
+
+          <!-- VIDEOJOCS -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-gamepad"></i>
+              Videojocs
+            </a>
+            <ul class="dropdown-menu">
+              <li><h6 class="dropdown-header"><i class="fa-solid fa-table-tennis-paddle-ball me-1"></i>Joc Pong</h6></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/pong-v1"><i class="fa-solid fa-play me-2"></i>Versió 1</a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/pong-v2"><i class="fa-solid fa-play me-2"></i>Versió 2</a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/pong-v3"><i class="fa-solid fa-play me-2"></i>Versió 3</a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/pong-v4"><i class="fa-solid fa-play me-2"></i>Versió 4</a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/pong-v5"><i class="fa-solid fa-play me-2"></i>Versió 5</a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/pong-v6"><i class="fa-solid fa-play me-2"></i>Versió 6</a></li>
+            </ul>
+          </li>
+
+          <!-- PROGRAMACIÓ C -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-code"></i>
+              Programació C
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/printf/"><i class="fa-solid fa-terminal me-2"></i>Exercici amb Printf</a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/scanf/"><i class="fa-solid fa-keyboard me-2"></i>Exercici amb Scanf</a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/condicionals/"><i class="fa-solid fa-code-branch me-2"></i>Exercici amb condicionals</a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/verificar/"><i class="fa-solid fa-code-branch me-2"></i>Exercici amb verificadors</a></li>
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/error/"><i class="fa-solid fa-code-branch me-2"></i>Exercici amb errors</a></li>
+            </ul>
+          </li>
+
+          <!-- INVESTIGACIÓ CÀNCER -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-diagram-project"></i>
+              Investigacio Cancer
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="https://dbermejo2.github.io/cancer/">
+                <i class="fa-solid fa-seedling me-2"></i>Taxols en el cancer
+              </a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- CANVI DE TEMA -->
+        <button id="themeToggle" type="button" aria-label="Activar mode fosc" title="Canviar el tema">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
 
+  <!-- CONTINGUT PRINCIPAL -->
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><i class="fa-solid fa-sparkles"></i> Portafolis digital</div>
+      <h1>Benvinguts als <span>projectes</span></h1>
+      <p>
+        Sóc <strong>David</strong>, de <strong>4t A d'ESO</strong>, de l'
+        <a class="school-link" href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/" target="_blank" rel="noopener noreferrer">
+          Institut Pompeu Fabra
+        </a>.
+        En aquesta web veurem alguns dels projectes realitzats a la matèria de Digitalització.
+      </p>
+    </section>
 
-<!-- CONTINGUT -->
-<main class="container mt-5">
+    <section aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="projects-title">Els meus projectes</h2>
+          <p>Una selecció dels treballs que he anat desenvolupant.</p>
+        </div>
+      </div>
 
-  <h1 class="text-center mb-4">
-    Benvinguts als projectes
-  </h1>
+      <div class="project-list">
+        <article class="project-card">
+          <div class="project-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+          <div>
+            <span class="project-number">Projecte 1</span>
+            <h3>Aliments ecològics i convencionals</h3>
+            <p>Comparar aliments ecològics i convencionals pel que fa al nivell de nutrients.</p>
+          </div>
+        </article>
 
-  <p class="lead text-center">
-    Sóc <b>David</b> de <b>4t A d'ESO</b> de l'
-    <a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/"
-       target="_blank">
-      Institut Pompeu Fabra
-    </a>
-  </p>
+        <article class="project-card">
+          <div class="project-icon"><i class="fa-solid fa-compass" aria-hidden="true"></i></div>
+          <div>
+            <span class="project-number">Projecte 2</span>
+            <h3>22 dies en 22 peus</h3>
+            <p>Una cursa nàutica on aprenem vectors, GPS i distàncies.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 
-  <p class="lead text-center mt-4">
-    En aquesta web veurem alguns dels projectes realitzats
-    a la matèria de Digitalització:
-  </p>
+  <footer class="site-footer">
+    <span>Web de David · Projectes de Digitalització</span>
+  </footer>
 
-  <div class="project-list mt-4">
+  <!-- BOOTSTRAP JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-    <ul class="list-group">
+  <!-- CANVI DE TEMA -->
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
 
-      <li class="list-group-item p-3">
-        <i class="fa-solid fa-seedling me-2 text-success"></i>
-        <b>Projecte 1:</b>
-        Comparar aliments ecològics i convencionals pel que fa
-        al nivell de nutrients.
-      </li>
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = document.body.getAttribute('data-bs-theme');
+      const isDark = currentTheme !== 'dark';
 
-      <li class="list-group-item p-3">
-        <i class="fa-solid fa-compass me-2 text-primary"></i>
-        <b>Projecte 2:</b>
-        22 dies en 22 peus: una cursa nàutica on aprenem
-        vectors, GPS i distàncies.
-      </li>
+      document.body.setAttribute('data-bs-theme', isDark ? 'dark' : 'light');
+      themeIcon.classList.toggle('fa-moon', !isDark);
+      themeIcon.classList.toggle('fa-sun', isDark);
 
-    </ul>
-
-  </div>
-
-</main>
-
-
-<!-- BOOTSTRAP JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-
-<!-- CANVI DE TEMA -->
-<script>
-
-  const themeToggle = document.getElementById('themeToggle');
-  const themeIcon = themeToggle.querySelector('i');
-
-  themeToggle.addEventListener('click', () => {
-
-    const currentTheme = document.body.getAttribute('data-bs-theme');
-
-    if (currentTheme === 'dark') {
-
-      document.body.setAttribute('data-bs-theme', 'light');
-
-      themeIcon.classList.replace('fa-sun', 'fa-moon');
-
-    } else {
-
-      document.body.setAttribute('data-bs-theme', 'dark');
-
-      themeIcon.classList.replace('fa-moon', 'fa-sun');
-
-    }
-
-  });
-
-</script>
-
+      themeToggle.setAttribute('aria-label', isDark ? 'Activar mode clar' : 'Activar mode fosc');
+    });
+  </script>
 </body>
 </html>
-```
